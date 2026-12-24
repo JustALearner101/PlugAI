@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android Network Security Config:
+  Cleartext is permitted at the OS layer solely to allow arbitrary RFC1918 LAN IP
+  addresses (e.g., 192.168.x.x:11434 for local Ollama/LM Studio), since Android XML
+  does not support CIDR subnet wildcards. Application-level URL validation in
+  lib/core/security/url_security.dart strictly enforces HTTPS for all public hosts.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
